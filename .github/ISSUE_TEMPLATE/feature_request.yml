@@ -1,0 +1,58 @@
+name: Feature request
+description: Propose an improvement or a new deterministic diagnostic check.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Repo Doctor keeps deterministic diagnosis in its core. Please describe the user problem and observable evidence before proposing an Agent-only solution.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Which concrete workflow or failure mode is difficult today, and who experiences it?
+      placeholder: When ..., users cannot ... because ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Detectable evidence
+      description: Which files, commands, exit codes, or other deterministic signals could identify the condition?
+      placeholder: The check could inspect ... and compare it with ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the desired behavior, report output, or remediation guidance.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: How do users work around this problem today?
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example repositories or output
+      description: Link to public examples or provide a redacted sample report when possible.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checklist
+      options:
+        - label: I searched existing issues and feature requests for duplicates.
+          required: true
+        - label: I can describe the expected behavior without relying on nondeterministic model output.
+          required: true

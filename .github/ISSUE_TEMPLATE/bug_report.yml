@@ -1,0 +1,84 @@
+name: Bug report
+description: Report a reproducible problem with Repo Doctor.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Repo Doctor. Remove API keys, tokens, usernames, and other sensitive values before submitting logs or reports.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem
+      description: What happened, and what did you expect instead?
+      placeholder: Describe the problem and its impact.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Repo Doctor version
+      description: Paste the output of `repo-doctor --version`.
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: Which command triggered the problem?
+      placeholder: repo-doctor check /path/to/repository
+    validations:
+      required: true
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest repository or sequence of steps that demonstrates the problem.
+      placeholder: |
+        1. Run ...
+        2. Configure ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostic report or output
+      description: Paste a redacted JSON report, terminal output, or stack trace. Review target paths and evidence before sharing.
+      render: shell
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add anything else that could help reproduce or diagnose the problem.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checklist
+      options:
+        - label: I searched existing issues for duplicates.
+          required: true
+        - label: I removed secrets and other sensitive information from all attached output.
+          required: true
